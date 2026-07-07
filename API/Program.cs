@@ -1,4 +1,7 @@
 
+using Microsoft.AspNetCore.ResponseCompression;
+using System.IO.Compression;
+
 namespace API;
 
 public class Program
@@ -9,9 +12,12 @@ public class Program
 
         // Add services to the container.
 
-        builder.Services.AddControllers();
+        builder.Services.AddDependencies(builder.Configuration);
         // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
         builder.Services.AddOpenApi();
+
+      
+
 
         var app = builder.Build();
 
@@ -20,6 +26,10 @@ public class Program
         {
             app.MapOpenApi();
         }
+
+        app.UseRateLimiter();
+
+        app.UseResponseCompression();
 
         app.UseHttpsRedirection();
 
